@@ -2,12 +2,17 @@ import { Link } from "@tanstack/react-router"
 import { MdAddShoppingCart } from "react-icons/md"
 import type { Product } from "../../interfaces/product"
 import formatCurrency from "../../utils/currency-format"
+import { useContext } from "react"
+import { CartContext } from "../../contexts/CartContext"
 
 interface ProductCarProps {
     product: Product
 }
 
 export const ProductCard = ({ product }: ProductCarProps) => {
+
+    const { addToCart } = useContext(CartContext)
+
     return (
         <div className="bg-white rounded-2xl shadow-md">
             <Link to="/products/$productId" params={{ productId: String(product.id) }}>
@@ -27,7 +32,7 @@ export const ProductCard = ({ product }: ProductCarProps) => {
                         {formatCurrency(product.price)}
                     </p>
 
-                    <button className="cursor-pointer">
+                    <button className="cursor-pointer" onClick={() => addToCart(product)}>
                         <MdAddShoppingCart className="h-7 w-7" />
                     </button>
                 </div>

@@ -1,6 +1,7 @@
 // Importações do TanStack Router para gerenciar o roteamento
 import { RouterProvider, createRouter } from "@tanstack/react-router"
 import { routeTree } from "./router-tree-gen"
+import { CartProvider } from "./contexts/CartProvider"
 
 // Cria a instância do roteador usando a árvore de rotas
 const router = createRouter({ routeTree })
@@ -14,7 +15,11 @@ declare module "@tanstack/react-router" {
 
 // Componente principal que fornece o contexto de rotas para toda a aplicação
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <CartProvider>
+      <RouterProvider router={router} />
+    </CartProvider>
+  );
 }
 
 export default App

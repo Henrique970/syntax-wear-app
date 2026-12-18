@@ -1,23 +1,33 @@
-// Utilitários do TanStack Router: createFileRoute para a rota e Outlet para renderizar rotas filhas
-import { Outlet, createFileRoute } from '@tanstack/react-router'
-// Componentes fixos compartilhados no layout
-import { Header } from '../../components/Header'
-import { Footer } from '../../components/Footer'
+// Importa o componente Outlet, que é onde as rotas "filhas" serão renderizadas,
+// e a função createFileRoute, usada para criar uma rota baseada em arquivo.
+import { Outlet, createFileRoute } from "@tanstack/react-router";
 
-// Define a rota do layout pai para o grupo '/_app'
-export const Route = createFileRoute('/_app')({
+// Importa o componente Header (cabeçalho) da pasta de componentes.
+import { Header } from "../../components/Header";
+
+// Importa o componente Footer (rodapé) da pasta de componentes.
+import { Footer } from "../../components/Footer";
+
+// Cria a rota associada ao arquivo "/_app".
+// Essa rota funciona como um layout “pai” para outras rotas.
+// A propriedade `component` define qual componente React será renderizado
+// sempre que essa rota estiver ativa (no caso, o AppLayout).
+export const Route = createFileRoute("/_app")({
   component: AppLayout,
-})
+});
 
-// Layout base que envolve as páginas com cabeçalho, conteúdo da rota filha e rodapé
+// Define o componente de layout principal da aplicação.
+// Ele será usado como “casca” (layout) em volta das páginas internas.
 function AppLayout() {
   return (
     <div>
       <Header />
-      {/* Outlet renderiza dinamicamente a rota filha atual */}
+
+      {/* Outlet é o espaço onde as rotas filhas serão renderizadas.
+          Ou seja, cada página específica entra aqui dentro. */}
       <Outlet />
+
       <Footer />
     </div>
-  )
+  );
 }
-

@@ -1,72 +1,88 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { products } from "../../../mocks/products";
+import { CartContext } from "../../../contexts/CartContext";
+import { useContext } from "react";
+import formatCurrency from "../../../utils/currency-format";
 
-import { products } from '../../../mocks/products'
-import formatCurrency from '../../../utils/currency-format'
-
-export const Route = createFileRoute('/_app/products/$productId')({
-    component: RouteComponent,
-})
+export const Route = createFileRoute("/_app/products/$productId")({
+  component: RouteComponent,
+});
 
 function RouteComponent() {
+  
+  const { addToCart } = useContext(CartContext)
 
-    const { productId } = Route.useParams()
+  const { productId } = Route.useParams();
 
-    const filterProduct = products.find((product) => product.id === Number(productId))
+  const filteredProduct = products.find(
+    (product) => product.id === Number(productId)
+  );
 
-    const originalPrice = filterProduct?.price ?? 0
-    const discountPrice = originalPrice * 0.9
+  if(!filteredProduct) return;
 
-    const inInstallmentsPrice = originalPrice / 6
+  const originalPrice = filteredProduct?.price ?? 0;
 
-    return (
-        <section className='container mb-10 pt-44 md:pt-54 pb-10 md:px-10  text-black'>
-            <nav className='text-sm mb-15'>
-                <Link to='/'>Home</Link> {""} / {""}
-                <Link to='/products'>Produtos</Link>{""} / {""}
-                {/* Usamos o ponto de interrogação para o caso de nosso dado for nulo, o código não irá quebrar. */}
-                <span className='font-semibold'>{filterProduct?.name}</span>
-            </nav>
+  // 1.0 = 100% do valor
+  // 0.9 = 90% do valor
+  const discountPrice = originalPrice * 0.9;
 
-            <div className='flex justify-center gap-10'>
-                <img src={filterProduct?.image} alt={filterProduct?.name} className='w-125 bg-white rounded-2xl' />
+  // preço parcelado
+  const inInstallmentsPrice = originalPrice / 6;
 
+  return (
+    <section className="container mb-10 pt-44 md:pt-54 pb-10 md:px-10">
+      <nav className="text-black text-sm mb-15 ml-5">
+        <Link to="/">Home</Link> / <Link to="/products">Produtos</Link> /{" "}
+        <span className="font-semibold">{filteredProduct?.name}</span>
+      </nav>
 
-                <div>
-                    <h1 className='text-4xl font-bold mb-1'>{filterProduct?.name}</h1>
+      <div className="flex justify-center gap-10">
+        <img
+          src={filteredProduct?.image}
+          alt={filteredProduct?.name}
+          className="w-[500px] bg-white rounded-2xl"
+        />
 
-                    <p>Cor: {filterProduct?.color}</p>
+        <div className="text-black">
+          <h1 className="text-4xl font-bold mb-1">{filteredProduct?.name}</h1>
 
-                    <p className='line-through text-sm text-[#878787]'>
-                        {formatCurrency(originalPrice)}
-                    </p>
+          <p className="mb-2">Cor: {filteredProduct?.color}</p>
 
-                    <p className='text-3xl font-bold mb-2'>{formatCurrency(discountPrice)} no PIX</p>
+          <p className="line-through text-sm text-[#878787]">
+            {formatCurrency(originalPrice)}
+          </p>
 
-                    <p className='text-sm text-[#878787]'>Você economiza: <span className='font-semibold'>10%</span></p>
+          <p className="text-3xl font-bold mb-2">
+            {formatCurrency(discountPrice)} no PIX
+          </p>
 
-                    <p className='mb-2'>ou <span className='font-semibold'>6x</span> de{" "}<span className='font-semibold'>{formatCurrency(inInstallmentsPrice)}</span> </p>
+          <p className="text-sm text-[#878787]">
+            Você economiza: <span className="font-semibold">10%</span>
+          </p>
 
-                    <p className='max-w-125 my-5'>{filterProduct?.description}</p>
+          <p className="mb-2">
+            ou <span className="text-[#38373A] font-semibold">6X</span> de{" "}
+            <span className="text-[#38373A] font-semibold">
+              {formatCurrency(inInstallmentsPrice)}
+            </span>
+          </p>
 
-                    <div className='mb-6'>
-                        <p className='text-sm'>Calcular o prazo de entrega</p>
+          <p className="max-w-[500px] my-5">{filteredProduct?.description}</p>
 
-                        <form className='flex gap-3'>
-                            <input type="text" placeholder="Insira seu CEP"
-                                className='border border-[#c0c0c0c0] rounded-md p-3' />
+          <div className="mb-6">
+            <p className="text-sm">Calcular o prazo de entrega</p>
 
-                            <button className='bg-black text-white py-3 px-6 rounded-md cursor-pointer hover:bg-gray-900'>
-                                Calcular
-                            </button>
-                        </form>
-                    </div>
+            <form className="flex gap-3">
+              <input type="text" placeholder="Insira seu CEP" className="border border-[#c0c0c0] rouded-md p-3"/>
+              <button className="bg-black text-white py-3 px-6 rounded-md cursor-pointer hover:bg-gray-800">
+                Calcular
+              </button>
+            </form>
+          </div>
 
-
-                    <button className='bg-black text-white w-full p-5 text-center rounded-md hover:bg-gray-900'>Adicionar ao Carrinho</button>
-                </div>
-            </div>
-
-
-        </section>
-    )
+          <button className="bg-black text-white rounded-md p-5 w-full cursor-pointer hover:bg-gray-800" onClick={() => addToCart(filteredProduct)}>Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </section>
+  );
 }
