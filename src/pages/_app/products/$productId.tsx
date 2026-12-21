@@ -40,7 +40,7 @@ function RouteComponent() {
         <img
           src={filteredProduct?.image}
           alt={filteredProduct?.name}
-          className="w-[500px] bg-white rounded-2xl"
+          className="w-125 bg-white rounded-2xl"
         />
 
         <div className="text-black">
@@ -67,7 +67,7 @@ function RouteComponent() {
             </span>
           </p>
 
-          <p className="max-w-[500px] my-5">{filteredProduct?.description}</p>
+          <p className="max-w-125 my-5">{filteredProduct?.description}</p>
 
           <div className="mb-6">
             <p className="text-sm">Calcular o prazo de entrega</p>

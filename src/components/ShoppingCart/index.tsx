@@ -11,8 +11,13 @@ export const ShoppingCart = () => {
 
     return (
         <>
-            <button className="cursor-pointer" onClick={() => setCartIsOpen(!cartIsOpen)}>
+            <button className="cursor-pointer relative" onClick={() => setCartIsOpen(!cartIsOpen)}>
                 <img src={IconCard} alt="Ícone carrinho de compras" />
+                {cart.length > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold leading-none rounded-full h-4 min-w-4 px-1 flex items-center justify-center">
+                        {cart.length}
+                    </span>
+                )}
             </button>
 
             {/* Overlay */}
